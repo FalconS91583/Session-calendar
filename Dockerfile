@@ -33,7 +33,7 @@ COPY --from=builder /app/server.js ./
 RUN mkdir data
 
 # expose
-EXPOSE 3000
+EXPOSE 8080
 
 # start 
 CMD ["node", "server.js"]

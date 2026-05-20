@@ -1,19 +1,20 @@
 services:
-  session-calendar:
+  zaliczenia-app:
     build:
       context: .
       dockerfile: Dockerfile
       args:
         - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin}
 
-    container_name: session-calendar
+    container_name: zaliczenia-app
+
     ports:
-      - "5173:3000"
+      - "5173:8080"
 
     volumes:
-      - session_calendar_data:/app/data
+      - zaliczenia_data:/app/data
 
     restart: unless-stopped
 
 volumes:
-  session_calendar_data:
+  zaliczenia_data:
