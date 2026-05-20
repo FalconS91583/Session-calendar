@@ -1,3 +1,8 @@
+export type Link = {
+  label: string;
+  url: string;
+};
+
 export type Subject = {
   Przedmiot: string;
   Przepisanie?: string;
@@ -8,4 +13,6 @@ export type Subject = {
   "termin 1"?: string;
   "termin 2"?: string;
   "termin 3"?: string;
+  
+  links?: Link[];
 };
