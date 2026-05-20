@@ -8,12 +8,18 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = process.env.PORT || 80;
+const PORT = process.env.PORT || 3000;
 const DATA_DIR = path.join(__dirname, 'data');
 const LINKS_FILE = path.join(DATA_DIR, 'links.json');
 
 app.use(cors());
 app.use(express.json());
+
+// Request logger for diagnostics
+app.use((req, res, next) => {
+  console.log(`${new Date().toISOString()} - ${req.method} ${req.url}`);
+  next();
+});
 
 // Ensure data directory and file exist
 async function ensureDataFile() {
@@ -42,17 +48,7 @@ app.get('/api/links', async (req, res) => {
 
 app.post('/api/links', async (req, res) => {
   try {
-    const { links, password } = req.body;
-    
-    // Simple password check (reusing logic from student-timetable style)
-    // For simplicity, we can use an env var or a hardcoded hash
-    // The user mentioned "similar to student-timetable", which uses SHA-256 of "admin"
-    // But since this is backend, we can just check against an env var or a hardcoded value.
-    // However, the student-timetable check was client-side.
-    // Let's just store the links. The client will handle the password check for UI, 
-    // but for real security the backend should also check.
-    // For now, I'll implement a simple check.
-    
+    const { links } = req.body;
     await ensureDataFile();
     await fs.writeFile(LINKS_FILE, JSON.stringify(links, null, 2));
     res.json({ success: true });
@@ -68,6 +64,6 @@ app.get('*path', (req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server is listening on 0.0.0.0:${PORT}`);
 });
